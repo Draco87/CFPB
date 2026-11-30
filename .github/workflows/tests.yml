@@ -1,0 +1,33 @@
+# Continuous integration: run the automated tests on every push and pull request.
+# Results appear under the repository's "Actions" tab, and as a tick or cross next to each commit.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:          # also lets you start a run by hand from the Actions tab
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: src         # so the tests can import the cfpb package without installing it
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      # The tests use small fake models, so they need only the web / API libraries -
+      # not PyTorch, transformers or the trained models (keeps each run to about a minute).
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install fastapi httpx pytest pydantic pandas numpy requests "mcp>=2"
+
+      - name: Run tests
+        run: pytest -q
