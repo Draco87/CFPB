@@ -1,6 +1,7 @@
 # Complaint Intelligence Platform (CFPB)
 
 Triage, risk prediction and regulation-grounded response drafting for consumer financial complaints.
+![tests](https://github.com/Draco87/CFPB/actions/workflows/tests.yml/badge.svg)
 
 ## Data
 
